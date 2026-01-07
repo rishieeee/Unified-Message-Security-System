@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: shieldmail-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - API_KEY=secret-key-123
+    volumes:
+      - feedback_data:/app/data
+    networks:
+      - shield-net
+
+  frontend:
+    build: ./frontend
+    container_name: shieldmail-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    networks:
+      - shield-net
+
+volumes:
+  feedback_data:
+
+
+networks:
+  shield-net:
